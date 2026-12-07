@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "eval:offline": "vitest run src/evals/offline-evals.test.ts",
-    "eval:promptfoo": "npm run build:eval && PROMPTFOO_DISABLE_TELEMETRY=1 promptfoo eval --no-cache --config promptfooconfig.yaml"
+    "eval:review": "npm run build:eval && node dist/src/evals/run-evals.js",
+    "eval:promptfoo": "npm run eval:review"
   },
   "dependencies": {
     "@openrouter/ai-sdk-provider": "3.1.0",
@@ -23,7 +24,6 @@
   },
   "devDependencies": {
     "@types/node": "^22.19.15",
-    "promptfoo": "0.125.1",
     "typescript": "7.0.2",
     "vitest": "4.1.12"
   },
